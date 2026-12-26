@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Abyssal Drift — an underwater roaming game</title>
+<meta name="description" content="Abyssal Drift is a browser-based underwater exploration game: dive, glide, gather sea-light pearls and come home before your air runs out." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="game" aria-label="Underwater game viewport"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="gauge">
+    <span class="label">Air</span>
+    <div class="bar"><i id="oxygen-fill"></i></div>
+    <span class="value" id="oxygen-text">100%</span>
+  </div>
+  <div class="gauge">
+    <span class="label">Hull</span>
+    <div class="bar hull"><i id="health-fill"></i></div>
+    <span class="value" id="health-text">100%</span>
+  </div>
+  <div class="gauge">
+    <span class="label">Burst</span>
+    <div class="bar burst"><i id="stamina-fill"></i></div>
+    <span class="value" id="stamina-text">100%</span>
+  </div>
+  <div class="readout">
+    <div><b id="depth-text">0</b><small>m deep</small></div>
+    <div><b id="pearl-text">0/14</b><small>sea-light</small></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<div id="overlay" class="screen">
+  <div class="panel">
+    <p class="eyebrow">A calm descent</p>
+    <h1>Abyssal Drift</h1>
+    <p class="blurb">
+      Drift through a sunken trench. Gather the scattered sea-light pearls, keep an eye on
+      your air, and slip past whatever is hunting in the dark.
+    </p>
+    <ul class="controls">
+      <li><kbd>W A S D</kbd> / arrows — swim</li>
+      <li><kbd>Shift</kbd> — burst of speed</li>
+      <li>Hold mouse / finger — glide toward it</li>
+      <li><kbd>P</kbd> — pause</li>
+    </ul>
+    <button id="start-btn" class="cta">Begin the dive</button>
+    <p class="hint">Equal parts chill and pressure.</p>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

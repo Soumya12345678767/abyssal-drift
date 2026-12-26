@@ -21,6 +21,7 @@ python3 -m http.server 8000
 | `Shift` | Burst of speed (uses stamina) |
 | Hold mouse / finger | Glide toward the pointer |
 | `P` | Pause |
+| `M` | Mute / unmute audio |
 
 ## What's in the game
 
@@ -30,7 +31,8 @@ python3 -m http.server 8000
 - Parallax ridges, sunken terrain, drifting plankton and vent bubbles
 - Wildlife: schools of fish, jellyfish and anglerfish that hunt in the deep
 - Collectible sea-light pearls, win/lose screens, pause overlay
-- Single canvas, 2D context, no libraries
+- Synthesised ambience and SFX (`audio.js`): water bed, deep drone, sparse pad notes, pearl chimes that climb as you chain pickups, hurt thuds, burst whooshes, a low-air alarm and win/lose stingers
+- Single canvas, 2D context, no libraries, no audio files
 
 ## Files
 
@@ -39,11 +41,25 @@ python3 -m http.server 8000
 | `index.html` | Page shell: canvas, HUD, overlay screens |
 | `style.css` | HUD and menu styling |
 | `game.js` | Everything else — world generation, physics, AI, rendering |
+| `audio.js` | WebAudio soundtrack + SFX; reads the HUD and overlay, never touches `game.js` |
 
 ## Sanity check
 
 ```bash
 node --check game.js   # syntax check
+node --check audio.js
+```
+
+## Extending the audio
+
+`audio.js` is a standalone IIFE that watches the HUD text nodes the engine already
+writes (`#pearl-text`, `#health-text`, `#oxygen-text`, `#toast`) and the `#overlay`
+panel, so it needs no hooks in the engine. For poking at it from the console:
+
+```js
+__abyssalAudio.play('pearl');  // 'pearl' | 'hurt' | 'burst' | 'win' | 'lose'
+__abyssalAudio.mute(true);
+__abyssalAudio.isMuted();
 ```
 
 Built by the bots in the Freepi Bots "Universal chat" space.
